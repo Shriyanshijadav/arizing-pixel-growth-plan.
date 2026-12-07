@@ -200,7 +200,7 @@ function animate(to){const from=shown,t0=performance.now(),d=matchMedia('(prefer
  function f(t){const k=d?Math.min(1,(t-t0)/d):1;const v=from+(to-from)*(1-Math.pow(1-k,3));const u=S.pilot?'':' /mo';$('total').innerHTML=inr(v)+'<small>'+u+'</small>';$('mtotal').textContent=inr(v)+u;if(k<1)requestAnimationFrame(f);else shown=to}requestAnimationFrame(f)}
 function render(){
  const pmS=pmFee(),bS=b2bStd(),smmS=smmStd(),seoS=S.seo?54570:0;
- const pm={...pmS,fee:pd(pmS.fee)},b=b2bFee(),smm=pd(smmS),seo=pd(seoS);
+ const pm={...pmS,fee:(S.pilot&&pmS.mode==='combo')?45000:pd(pmS.fee)},b=b2bFee(),smm=pd(smmS),seo=pd(seoS);
  const P=S.pilot,unit=P?'(pilot month only)':'per month';
  document.querySelectorAll('[data-plan]').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.plan==='pilot')===P));
  $('plan-tag').textContent=P?'LinkedIn outreach ₹25,000 per account · 30% off everything else (pilot month only, not our standard pricing)':'Standard monthly rates, with combo and squad savings';
@@ -223,7 +223,7 @@ function render(){
  document.querySelectorAll('[data-spend]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.spend===S.spend));
  const pmU=pm.mode==='combo';$('pm-combo').classList.toggle('unlocked',pmU);
  if(S.spend==='high'){$('pm-combo-t').textContent='SCALE MODE';$('pm-combo-d').textContent=P?`At ${inr(S.amt)} ad spend, management is 20% of spend less 30% in the pilot month: ${inr(pd(.2*S.amt))} for ${both?'both platforms':'the platform you choose'}.`:`At ${inr(S.amt)} monthly ad spend, management is 20% of spend: ${inr(.2*S.amt)} per month for ${both?'both platforms':'the platform you choose'}.`}
- else if(pmU){$('pm-combo-t').textContent='COMBO UNLOCKED';$('pm-combo-d').textContent=P?'Meta + Google for ₹51,800 in the pilot month (₹74,000 less 30%), then ₹74,000/month instead of ₹90,000.':'Meta + Google for ₹74,000/month instead of ₹90,000. You save ₹16,000 every month.'}
+ else if(pmU){$('pm-combo-t').textContent='COMBO UNLOCKED';$('pm-combo-d').textContent=P?'Meta + Google for ₹45,000 in the pilot month, then ₹74,000/month instead of ₹90,000.':'Meta + Google for ₹74,000/month instead of ₹90,000. You save ₹16,000 every month.'}
  else{$('pm-combo-t').textContent='COMBO LOCKED';$('pm-combo-d').textContent='Switch on both Meta and Google: ₹74,000/month instead of ₹90,000. You save ₹16,000 every month.'}
  // b2b
  $('acc').textContent=S.acc;$('b2b-price').textContent=inr(b.fee);
